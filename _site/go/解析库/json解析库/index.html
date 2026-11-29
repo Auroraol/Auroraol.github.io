@@ -42,7 +42,7 @@
 <meta name="twitter:card" content="summary" />
 <meta property="twitter:title" content="json解析库" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-05-30T22:09:21+08:00","datePublished":"2025-11-22T00:40:00+08:00","description":"json库","headline":"json解析库","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/go/%E8%A7%A3%E6%9E%90%E5%BA%93/json%E8%A7%A3%E6%9E%90%E5%BA%93/"},"url":"http://localhost:4000/go/%E8%A7%A3%E6%9E%90%E5%BA%93/json%E8%A7%A3%E6%9E%90%E5%BA%93/"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-11-10T20:02:06+08:00","datePublished":"2025-11-22T00:40:00+08:00","description":"json库","headline":"json解析库","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/go/%E8%A7%A3%E6%9E%90%E5%BA%93/json%E8%A7%A3%E6%9E%90%E5%BA%93/"},"url":"http://localhost:4000/go/%E8%A7%A3%E6%9E%90%E5%BA%93/json%E8%A7%A3%E6%9E%90%E5%BA%93/"}</script>
 <!-- End Jekyll SEO tag -->
 
 
@@ -813,6 +813,28 @@
 
       
     
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
+      
+
+      
+      
+
+      
+      
+      
+
+      
+    
 
     
   
@@ -906,13 +928,13 @@
 
 <time
   
-  data-ts="1780150161"
+  data-ts="1794312126"
   data-df="YYYY/MM/DD"
   
     data-bs-toggle="tooltip" data-bs-placement="bottom"
   
 >
-  2026/05/30
+  2026/11/10
 </time>
 
         </span>
@@ -959,7 +981,7 @@
   class="readtime"
   data-bs-toggle="tooltip"
   data-bs-placement="bottom"
-  title="4464 字"
+  title="4490 字"
 >
   <em>24 分钟</em>阅读</span>
 
@@ -1389,6 +1411,7 @@ bool: len=5, data=false
 39
 40
 41
+42
 </pre></td><td class="rouge-code"><pre><span class="k">type</span> <span class="n">Goods</span> <span class="k">struct</span> <span class="p">{</span>
 	<span class="n">ShopID</span>     <span class="kt">string</span>    <span class="s">`json:"shop_id"`</span>  <span class="c">// 零值 ""</span>
 	<span class="n">OuterID</span>    <span class="kt">int</span>       <span class="s">`json:"outer_id"`</span> <span class="c">// 零值 0</span>
@@ -1402,6 +1425,7 @@ bool: len=5, data=false
 	<span class="n">PropsPtr</span>   <span class="o">*</span><span class="p">[]</span><span class="n">Prop</span>    <span class="s">`json:"props_ptr"`</span>   <span class="c">// 指针，零值=nil</span>
 	<span class="c">// 嵌套, 也遵循零值规则</span>
 	<span class="n">Props</span> <span class="p">[]</span><span class="n">Prop</span> <span class="s">`json:"props"`</span>
+ <span class="n">ExtractData</span> <span class="k">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">string</span>  <span class="c">//零值=nil   // 严禁进行赋值, 先判空再初始化</span>
 <span class="p">}</span>
 
 <span class="k">type</span> <span class="n">Prop</span> <span class="k">struct</span> <span class="p">{</span>
@@ -1442,6 +1466,8 @@ bool: len=5, data=false
 
 <h3 id="异常情况"><span class="me-2">异常情况</span><a href="#异常情况" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
+<h4 id="空"><span class="me-2">空</span><a href="#空" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h4>
+
 <div class="language-go highlighter-rouge collapsible-container"><div class="code-header">
         <span data-label-text="Go"><i class="fas fa-code fa-fw small"></i></span>
       <button aria-label="copy" data-title-succeed="已复制！"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
@@ -1480,6 +1506,14 @@ bool: len=5, data=false
     </tr>
   </tbody>
 </table></div>
+
+<h4 id="同名"><span class="me-2">同名</span><a href="#同名" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h4>
+
+<div class="language-plaintext highlighter-rouge collapsible-container"><div class="code-header">
+        <span data-label-text="Plaintext"><i class="fas fa-code fa-fw small"></i></span>
+      <button aria-label="copy" data-title-succeed="已复制！"><i class="far fa-clipboard"></i></button></div><div class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre>
+</pre></td></tr></tbody></table></code></div></div>
 
 <h3 id="常用序列化反序列化操作"><span class="me-2">常用序列化/反序列化操作</span><a href="#常用序列化反序列化操作" class="anchor text-muted"><i class="fas fa-hashtag"></i></a></h3>
 
@@ -2872,21 +2906,7 @@ bool: len=5, data=false
         
         
         <li class="text-truncate lh-lg">
-          <a href="/go/%E5%BC%82%E6%AD%A5/%E9%80%9A%E9%81%93/">通道</a>
-        </li>
-      
-        
-        
-        
-        <li class="text-truncate lh-lg">
-          <a href="/go/%E9%9D%A2%E9%A2%98/">面题</a>
-        </li>
-      
-        
-        
-        
-        <li class="text-truncate lh-lg">
-          <a href="/go/%E8%A7%84%E5%88%99/%E5%AD%97%E5%85%B8/">字典</a>
+          <a href="/go/%E8%A7%84%E5%88%99/%E6%96%B9%E6%B3%95/">函数</a>
         </li>
       
         
@@ -2900,7 +2920,21 @@ bool: len=5, data=false
         
         
         <li class="text-truncate lh-lg">
-          <a href="/go/%E8%A7%A3%E6%9E%90%E5%BA%93/%E5%AD%97%E5%85%B8%E8%A7%A3%E6%9E%90%E5%BA%93/">字典解析库</a>
+          <a href="/go/%E8%A7%A3%E6%9E%90%E5%BA%93/json%E8%A7%A3%E6%9E%90%E5%BA%93/">json解析库</a>
+        </li>
+      
+        
+        
+        
+        <li class="text-truncate lh-lg">
+          <a href="/go/%E8%A7%84%E5%88%99/%E5%AD%97%E5%85%B8/">字典</a>
+        </li>
+      
+        
+        
+        
+        <li class="text-truncate lh-lg">
+          <a href="/go/%E8%A7%84%E5%88%99/%E6%8E%A5%E5%8F%A3/">接口/结构体的组合</a>
         </li>
       
     </ul>
